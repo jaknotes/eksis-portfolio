@@ -1,0 +1,937 @@
+/* 1. Variabel Tema & Tipografi */
+:root {
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+
+  --bg: #f6f5f0;
+  --bg-elevated: #ffffff;
+  --surface: #eceae2;
+  --surface-hover: #e3e0d5;
+  --text: #151917;
+  --muted: #525954;
+  --border: #dcd9cf;
+  --border-strong: #c2bdb0;
+
+  --accent: #185144;
+  --accent-hover: #123e34;
+  --accent-ink: #f6f5f0;
+  --accent-ring: rgba(24, 81, 68, 0.22);
+
+  /* Kanvas kontras khusus untuk Hero & Footer */
+  --hero-bg: #10241f;
+  --hero-surface: #17322b;
+  --hero-border: #25473e;
+  --hero-text: #f6f4ee;
+  --hero-muted: #b7c9c2;
+  --hero-accent: #84c7b3;
+  --hero-accent-hover: #9bd4c2;
+  --hero-accent-ink: #0c1f1a;
+
+  --header-bg: rgba(246, 245, 240, 0.88);
+  --shadow-md: 0 16px 36px -14px rgba(16, 36, 31, 0.16);
+  --shadow-lg: 0 28px 58px -18px rgba(5, 14, 11, 0.45);
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f0e;
+  --bg-elevated: #131a18;
+  --surface: #101614;
+  --surface-hover: #19221f;
+  --text: #eef1ef;
+  --muted: #9ba8a2;
+  --border: #212c28;
+  --border-strong: #32423c;
+
+  --accent: #7ac4ae;
+  --accent-hover: #94d2bf;
+  --accent-ink: #0b1714;
+  --accent-ring: rgba(122, 196, 174, 0.28);
+
+  --hero-bg: #08120f;
+  --hero-surface: #10201b;
+  --hero-border: #1e3730;
+  --hero-text: #f2f4f3;
+  --hero-muted: #a6bab2;
+  --hero-accent: #7ac4ae;
+  --hero-accent-hover: #94d2bf;
+  --hero-accent-ink: #081512;
+
+  --header-bg: rgba(11, 15, 14, 0.88);
+  --shadow-md: 0 18px 38px -14px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 60px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* 2. Reset, Dasar & Permukaan Browser */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* 3. Tipografi */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.65rem, 5.2vw, 4.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  max-width: 13ch;
+  margin-bottom: 1.35rem;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 2.25rem;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.76;
+  max-width: 65ch;
+  margin-bottom: 1.15rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* 4. Header & Navigasi Kapsul */
+.site-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  gap: 1.5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.12rem, 3.2vw, 1.35rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+}
+
+.nav-links a:hover {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn,
+.mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover,
+.mobile-toggle:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active,
+.mobile-toggle:active {
+  transform: scale(0.96);
+}
+
+.mobile-toggle {
+  display: none;
+  font-size: 1.15rem;
+}
+
+/* 5. Layout Section & Hero Showcase Kontras */
+section {
+  padding: 5.5rem 0;
+}
+
+#hero {
+  background:
+    radial-gradient(
+      ellipse 56% 58% at 78% 45%,
+      rgba(132, 199, 179, 0.14),
+      transparent 72%
+    ),
+    var(--hero-bg);
+  color: var(--hero-text);
+  min-height: calc(100svh - 4.5rem); /* taste-skill-ignore */
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0 5.25rem;
+  border-bottom: 1px solid var(--hero-border);
+}
+
+#hero h1 {
+  color: var(--hero-text);
+}
+
+#hero p {
+  color: var(--hero-muted);
+}
+
+#hero .grid-2 {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+#hero .btn {
+  background: var(--hero-accent);
+  color: var(--hero-accent-ink);
+}
+
+#hero .btn:hover:not(:disabled) {
+  background: var(--hero-accent-hover);
+}
+
+#hero .btn-link {
+  color: var(--hero-text);
+  text-decoration-color: rgba(246, 244, 238, 0.42);
+}
+
+#hero .btn-link:hover {
+  color: var(--hero-accent);
+  text-decoration-color: var(--hero-accent);
+}
+
+.section-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* 6. Tombol & Aksi */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.95rem;
+  padding: 0.78rem 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--border-strong);
+}
+
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* 7. Hero Portrait Frame (4:5 Editorial, bukan lingkaran) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  align-self: center;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-content p {
+  font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+  max-width: 42ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2.2rem;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: flex-end;
+  align-self: center;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.portrait-img {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 22px;
+  padding: 10px;
+  background: var(--hero-surface);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-img:hover {
+  transform: scale(1.015);
+}
+
+/* 8. Tentang Saya — Narasi Lead + 3 Bento Metadata Tiles */
+#about .grid-2 {
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 3.5rem;
+}
+
+#about-paragraphs p:first-child {
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.66;
+  color: var(--text);
+}
+
+#about .grid-2 > div:last-child > div {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.4rem;
+}
+
+#about .grid-2 > div:last-child strong {
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+
+/* 9. Keahlian — Grid 3-Kolom Bento Cards */
+#skills-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  margin-bottom: 0;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.skill-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.skill-row strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.skill-row span {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+/* 10. Project Pilihan — Showcase Bento 1 + 2 */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.85rem;
+  margin-bottom: 1.25rem;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+#projects-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+#projects-list .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-bottom: 0;
+  border-radius: var(--radius-lg);
+}
+
+#projects-list .card:first-child {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  padding: 2.25rem;
+}
+
+#projects-list .card:first-child h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+}
+
+#projects-list .card:not(:first-child) > div:first-child {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+#projects-list .card:first-child > div:first-child {
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#projects-list .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+#projects-list .card:hover h3 {
+  color: var(--accent);
+}
+
+#projects-list .card > div:first-child > span {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+#projects-list .card p {
+  flex: 1;
+  font-size: 0.97rem;
+  margin-top: 0.45rem;
+}
+
+.tech-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.26rem 0.68rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  margin: 0 0.4rem 0.4rem 0;
+}
+
+#projects-list .card:first-child .tech-tag {
+  background: var(--bg-elevated);
+}
+
+/* 11. Kontak & Panel Buku Tamu */
+#contact .grid-2 {
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.alert {
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 1.75rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0.25rem;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+#contact-form,
+#guestbook {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+}
+
+#char-count {
+  font-variant-numeric: tabular-nums;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border); /* taste-skill-ignore */
+  background: var(--bg);
+  color: var(--text);
+  caret-color: var(--accent);
+  font-family: inherit;
+  font-size: 0.96rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--border-strong);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#guestbook h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.message-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+#message-list .card {
+  background: var(--surface);
+  margin-bottom: 0;
+  border-radius: var(--radius);
+}
+
+#message-list .card:hover {
+  border-color: var(--border-strong);
+}
+
+#message-list .card > div:first-child {
+  gap: 0.4rem 0.75rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+#message-list .card > div:first-child > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 12. Footer Selaras Hero */
+footer,
+.site-footer {
+  padding: 3rem 0;
+  color: var(--hero-muted);
+  font-size: 0.92rem;
+  border-top: 1px solid var(--hero-border);
+  background: var(--hero-bg);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+}
+
+.footer-content strong {
+  color: var(--hero-text);
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a:not(:last-child) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--hero-border);
+  background: var(--hero-surface);
+  color: var(--hero-text);
+}
+
+.footer-links a:not(:last-child):hover {
+  border-color: var(--hero-accent);
+  color: var(--hero-accent);
+  transform: translateY(-1px);
+}
+
+.footer-links a:last-child {
+  color: var(--hero-text);
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(246, 244, 238, 0.38);
+}
+
+.footer-links a:last-child:hover {
+  color: var(--hero-accent);
+  text-decoration-color: var(--hero-accent);
+}
+
+/* 13. Preferensi Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 14. Responsif Tablet & Mobile */
+@media (max-width: 960px) {
+  section {
+    padding: 4.25rem 0;
+  }
+
+  #hero .grid-2,
+  #about .grid-2,
+  #contact .grid-2,
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  #hero .hero-image {
+    justify-content: center;
+    order: -1;
+  }
+
+  .portrait-img {
+    max-width: 300px;
+  }
+
+  #skills-list {
+    grid-template-columns: 1fr;
+  }
+
+  #projects-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  section {
+    padding: 3.5rem 0;
+  }
+
+  #hero {
+    min-height: auto;
+    padding: 3rem 0 3.75rem;
+  }
+
+  .portrait-img {
+    margin: 0 auto;
+    max-width: 260px;
+  }
+
+  #projects-list .card:first-child,
+  #contact-form,
+  #guestbook {
+    padding: 1.5rem;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 4.5rem;
+    left: 0;
+    width: 100%;
+    background: var(--bg-elevated);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 1.25rem 1.35rem;
+    gap: 0.25rem;
+    border-radius: 0;
+    border: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .hero-actions .btn,
+  .hero-actions .btn-link {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

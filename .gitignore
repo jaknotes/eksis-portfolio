@@ -1,0 +1,18 @@
+# Environment Variables & Secrets
+.env
+.env*.local
+
+# Raw Source Photos (sudah dikonversi ke format web .jpg)
+*.HEIC
+*.heic
+
+# Editor & Operating System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Cache, logs & deployment artifacts
+.vercel/
+.taste-skill/
+*.log
