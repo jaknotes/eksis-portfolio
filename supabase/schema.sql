@@ -180,22 +180,6 @@ begin
         'Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.',
         array['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Vercel'],
         1
-      ),
-      (
-        v_profile_id,
-        'Sistem Inventaris Lab Komputer',
-        'Konsep Sistem',
-        'Desain alur pencatatan aset perangkat keras laboratorium kampus, mengelompokkan kondisi perangkat, dan mencatat jadwal pemeliharaan berkala.',
-        array['PostgreSQL', 'Supabase', 'Desain Relasional'],
-        2
-      ),
-      (
-        v_profile_id,
-        'Kalkulator Perencanaan Studi',
-        'Eksplorasi Frontend',
-        'Alat bantu interaktif berbasis JavaScript untuk memperkirakan alokasi anggaran semester, pembelian referensi buku, dan biaya operasional perkuliahan.',
-        array['JavaScript', 'CSS Flexbox'],
-        3
       );
   end if;
 

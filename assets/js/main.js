@@ -70,20 +70,6 @@ const DEFAULT_PROFILE_DATA = {
         "Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.",
       tech_tags: ["HTML5", "CSS3", "JavaScript", "Supabase", "Vercel"],
     },
-    {
-      title: "Sistem Inventaris Lab Komputer",
-      badge: "Konsep Sistem",
-      description:
-        "Desain alur pencatatan aset perangkat keras laboratorium kampus, mengelompokkan kondisi perangkat, dan mencatat jadwal pemeliharaan berkala.",
-      tech_tags: ["PostgreSQL", "Supabase", "Desain Relasional"],
-    },
-    {
-      title: "Kalkulator Perencanaan Studi",
-      badge: "Eksplorasi Frontend",
-      description:
-        "Alat bantu interaktif berbasis JavaScript untuk memperkirakan alokasi anggaran semester, pembelian referensi buku, dan biaya operasional perkuliahan.",
-      tech_tags: ["JavaScript", "CSS Flexbox"],
-    },
   ],
 };
 
