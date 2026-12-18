@@ -69,9 +69,37 @@ const DEFAULT_PROFILE_DATA = {
       description:
         "Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.",
       tech_tags: ["HTML5", "CSS3", "JavaScript", "Supabase", "Vercel"],
+      image_url: "assets/img/thumb-portfolio.webp",
+      image_alt: "Preview Portofolio Pribadi Modern Fullstack",
+      live_url: "#contact",
+      live_label: "Coba Buku Tamu ↓",
+      repo_url: "https://github.com/jaknotes/eksis-portfolio",
+    },
+    {
+      title: "CapyLingo — Belajar Bahasa Interaktif",
+      badge: "Web App",
+      description:
+        "Aplikasi web pembelajaran Bahasa Inggris, Jepang, dan Mandarin yang bekerja offline dengan eksplorer kamus kosakata, kurikulum bertingkat, pilihan tema, serta mini-game interaktif.",
+      tech_tags: ["HTML5", "CSS3", "JavaScript", "Offline Web App"],
+      image_url: "assets/img/thumb-capylingo.webp",
+      image_alt: "Preview Aplikasi CapyLingo",
+      live_url: "capylingo/index.html",
+      live_label: "Buka CapyLingo →",
+      repo_url: "https://github.com/Treaaaaaa/capylingo",
     },
   ],
 };
+
+function getProjectMediaFallback(title) {
+  const normalized = String(title || "").toLowerCase();
+  if (normalized.includes("capylingo")) {
+    return DEFAULT_PROFILE_DATA.projects[1];
+  }
+  if (normalized.includes("portofolio")) {
+    return DEFAULT_PROFILE_DATA.projects[0];
+  }
+  return {};
+}
 
 // Data simulasi awal agar website langsung dapat diuji tanpa konfigurasi database
 let localMessages = [
@@ -194,6 +222,22 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
+  function sanitizeActionUrl(url) {
+    if (!url || typeof url !== "string") return null;
+    const trimmed = url.trim();
+    if (/^#[a-zA-Z0-9_-]+$/.test(trimmed)) return trimmed;
+    if (
+      /^capylingo\/[a-zA-Z0-9_./-]+$/.test(trimmed) &&
+      !trimmed.includes("..")
+    ) {
+      return trimmed;
+    }
+    if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
+      return trimmed;
+    }
+    return null;
+  }
+
   function setTextById(id, value) {
     const el = document.getElementById(id);
     if (el && value) {
@@ -275,7 +319,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const projectsContainer = document.getElementById("projects-list");
     if (projectsContainer && Array.isArray(profile.projects)) {
       projectsContainer.innerHTML = profile.projects
-        .map((project) => {
+        .map((rawProject) => {
+          const fallback = getProjectMediaFallback(rawProject.title);
+          const project = { ...fallback, ...rawProject };
           const tags = Array.isArray(project.tech_tags)
             ? project.tech_tags
                 .map(
@@ -284,14 +330,56 @@ document.addEventListener("DOMContentLoaded", () => {
                 .join("")
             : "";
 
+          const thumbUrl = sanitizeUrl(project.image_url, true);
+          const liveUrl = sanitizeActionUrl(project.live_url);
+          const repoUrl = sanitizeUrl(project.repo_url);
+          const imageAlt =
+            project.image_alt || `Preview ${project.title || "Project"}`;
+          const isExternalLive = liveUrl && liveUrl.startsWith("http");
+
+          const thumbHtml = thumbUrl
+            ? liveUrl
+              ? `<a href="${escapeHTML(liveUrl)}"${isExternalLive ? ' target="_blank" rel="noopener noreferrer"' : ""} class="project-thumb" aria-label="Buka ${escapeHTML(project.title)}">
+                   <img src="${escapeHTML(thumbUrl)}" alt="${escapeHTML(imageAlt)}" width="960" height="600" loading="lazy">
+                 </a>`
+              : `<div class="project-thumb">
+                   <img src="${escapeHTML(thumbUrl)}" alt="${escapeHTML(imageAlt)}" width="960" height="600" loading="lazy">
+                 </div>`
+            : "";
+
+          const titleHtml = liveUrl
+            ? `<a href="${escapeHTML(liveUrl)}"${isExternalLive ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHTML(project.title)}</a>`
+            : escapeHTML(project.title);
+
+          const actions = [];
+          if (liveUrl) {
+            actions.push(
+              `<a href="${escapeHTML(liveUrl)}"${isExternalLive ? ' target="_blank" rel="noopener noreferrer"' : ""} class="btn btn-sm">${escapeHTML(project.live_label || "Lihat Project →")}</a>`,
+            );
+          }
+          if (repoUrl) {
+            actions.push(
+              `<a href="${escapeHTML(repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>`,
+            );
+          }
+
+          const actionsHtml =
+            actions.length > 0
+              ? `<div class="project-actions">${actions.join("")}</div>`
+              : "";
+
           return `
-          <article class="card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:700;">
-              <h3>${escapeHTML(project.title)}</h3>
-              <span style="font-size:0.85rem; color:var(--muted); font-weight:400;">${escapeHTML(project.badge)}</span>
+          <article class="card project-card">
+            ${thumbHtml}
+            <div class="project-body">
+              <div class="project-header">
+                <h3>${titleHtml}</h3>
+                <span class="project-badge">${escapeHTML(project.badge)}</span>
+              </div>
+              <p>${escapeHTML(project.description)}</p>
+              <div class="project-tags">${tags}</div>
+              ${actionsHtml}
             </div>
-            <p>${escapeHTML(project.description)}</p>
-            <div style="margin-top:0.75rem;">${tags}</div>
           </article>
         `;
         })
@@ -354,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
           instagram_url,
           github_url,
           skills ( id, category, description, sort_order ),
-          projects ( id, title, badge, description, tech_tags, sort_order )
+          projects ( * )
         `,
         )
         .eq("slug", PROFILE_SLUG)

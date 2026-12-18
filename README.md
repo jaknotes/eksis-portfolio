@@ -19,6 +19,9 @@ ADDIIN/
 ├── index.html               # Halaman utama portofolio
 ├── README.md                # Dokumentasi proyek
 ├── .gitignore               # Daftar file yang diabaikan Git
+├── capylingo/               # Aplikasi web CapyLingo offline
+│   ├── index.html
+│   └── capylingo-redesign.css
 ├── supabase/
 │   └── schema.sql           # Skrip DDL tabel, RLS, dan seed data awal
 └── assets/
@@ -27,7 +30,9 @@ ADDIIN/
     ├── js/
     │   └── main.js          # Logika interaktif & integrasi Supabase
     └── img/
-        └── profile.jpg      # Foto profil (format web)
+        ├── profile.jpg      # Foto profil (format web)
+        ├── thumb-portfolio.webp
+        └── thumb-capylingo.webp
 ```
 
 ## Menjalankan Proyek Secara Lokal

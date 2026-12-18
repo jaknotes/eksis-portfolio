@@ -42,9 +42,20 @@ create table if not exists public.projects (
   badge text not null,
   description text not null,
   tech_tags text[] not null default '{}',
+  image_url text,
+  image_alt text,
+  live_url text,
+  live_label text,
+  repo_url text,
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
 );
+
+alter table public.projects add column if not exists image_url text;
+alter table public.projects add column if not exists image_alt text;
+alter table public.projects add column if not exists live_url text;
+alter table public.projects add column if not exists live_label text;
+alter table public.projects add column if not exists repo_url text;
 
 create index if not exists idx_projects_profile_order
   on public.projects (profile_id, sort_order, id);
@@ -170,17 +181,50 @@ begin
       (v_profile_id, 'Workflow & CI/CD', 'Git, GitHub, Vercel Deployment, AI-Assisted Prompting & Code Review.', 3);
   end if;
 
-  if not exists (select 1 from public.projects where profile_id = v_profile_id) then
-    insert into public.projects (profile_id, title, badge, description, tech_tags, sort_order)
-    values
-      (
-        v_profile_id,
-        'Portofolio Pribadi Modern Fullstack',
-        'Project EKSIS',
-        'Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.',
-        array['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Vercel'],
-        1
-      );
+  if not exists (
+    select 1 from public.projects
+    where profile_id = v_profile_id and title = 'Portofolio Pribadi Modern Fullstack'
+  ) then
+    insert into public.projects (
+      profile_id, title, badge, description, tech_tags,
+      image_url, image_alt, live_url, live_label, repo_url, sort_order
+    )
+    values (
+      v_profile_id,
+      'Portofolio Pribadi Modern Fullstack',
+      'Project EKSIS',
+      'Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.',
+      array['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Vercel'],
+      'assets/img/thumb-portfolio.webp',
+      'Preview Portofolio Pribadi Modern Fullstack',
+      '#contact',
+      'Coba Buku Tamu ↓',
+      'https://github.com/jaknotes/eksis-portfolio',
+      1
+    );
+  end if;
+
+  if not exists (
+    select 1 from public.projects
+    where profile_id = v_profile_id and title like 'CapyLingo%'
+  ) then
+    insert into public.projects (
+      profile_id, title, badge, description, tech_tags,
+      image_url, image_alt, live_url, live_label, repo_url, sort_order
+    )
+    values (
+      v_profile_id,
+      'CapyLingo — Belajar Bahasa Interaktif',
+      'Web App',
+      'Aplikasi web pembelajaran Bahasa Inggris, Jepang, dan Mandarin yang bekerja offline dengan eksplorer kamus kosakata, kurikulum bertingkat, pilihan tema, serta mini-game interaktif.',
+      array['HTML5', 'CSS3', 'JavaScript', 'Offline Web App'],
+      'assets/img/thumb-capylingo.webp',
+      'Preview Aplikasi CapyLingo',
+      'capylingo/index.html',
+      'Buka CapyLingo →',
+      'https://github.com/Treaaaaaa/capylingo',
+      2
+    );
   end if;
 
   -- Opsional: hapus tanda komentar di bawah jika ingin mengisi pesan sambutan awal
